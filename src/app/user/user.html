@@ -1,0 +1,43 @@
+<h2>User Management</h2>
+
+<!-- Add User -->
+<div>
+  <input type="text" [(ngModel)]="newUser.name" placeholder="Name" />
+  <input type="email" [(ngModel)]="newUser.email" placeholder="Email" />
+  <button (click)="addUser()">Add</button>
+</div>
+
+<hr />
+
+<!-- Edit User -->
+<div *ngIf="editingUser">
+  <h3>Edit User</h3>
+  <input type="text" [(ngModel)]="editingUser.name" />
+  <input type="email" [(ngModel)]="editingUser.email" />
+  <button (click)="updateUser()">Update</button>
+  <button (click)="cancelEdit()">Cancel</button>
+</div>
+
+<hr />
+
+<!-- User List -->
+<h3>User List</h3>
+<table border="1" cellpadding="5">
+  <tbody>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Actions</th>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr *ngFor="let user of users">
+    <td>{{ user.name }}</td>
+    <td>{{ user.email }}</td>
+    <td>
+      <button (click)="editUser(user)">Edit</button>
+      <button (click)="deleteUser(user.id)">Delete</button>
+    </td>
+  </tr>
+  </tbody>
+</table>
